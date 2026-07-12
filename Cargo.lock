@@ -402,9 +402,9 @@ dependencies = [
 
 [[package]]
 name = "metalforge"
-version = "0.1.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b18bfcb6a8d70b1b560c83b42f773894520a24cf3742365efdbfd08c58e8b4f"
+checksum = "c9932fc2762db139166bfa606d53d424622f14e8e5602c952006c47b2cb79e1b"
 
 [[package]]
 name = "num-traits"

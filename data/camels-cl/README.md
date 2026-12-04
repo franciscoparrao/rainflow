@@ -178,3 +178,14 @@ Note: in 8123001 the two halves calibrate to quite different parameter sets
 (x1 33–1128 mm) with similar KGE — equifinality plus likely non-stationarity
 (post-2010 mega-drought). A good benchmark case for regularized /
 gradient-based calibration later.
+
+## PET source (evapo, 2026-12-04)
+
+`evapo/validation/rainflow/` replaces the CAMELS-CL Hargreaves PET with evapo's reference
+evapotranspiration from ERA5-Land (Hargreaves-Samani and FAO-56 Penman-Monteith, area-weighted
+over the official catchment polygons) and repeats the split-sample protocol above for 1981-2016
+with 5 seeds per configuration. The PET source does not change validation NSE beyond the
+seed-to-seed spread in any of the 12 comparisons, even though ERA5-Land Hargreaves PET is about a
+third lower in the two snow catchments (a temperature difference, not a formula one). The
+calibration absorbs the PET bias. The seed spread itself reaches 0.16 NSE in the snow catchments
+with 3000 DDS evaluations, so single-seed results there cannot separate differences below ~0.1.

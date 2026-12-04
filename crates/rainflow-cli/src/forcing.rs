@@ -24,7 +24,8 @@ const PRECIP_NAMES: &[&str] = &[
     "prcp",
     "precip_mm",
 ];
-const PET_NAMES: &[&str] = &["pet", "etp", "e", "evap", "pet_mm", "pe"];
+// `et0`/`et0_mm`: reference evapotranspiration as written by `evapo et0` (FAO-56).
+const PET_NAMES: &[&str] = &["pet", "etp", "e", "evap", "pet_mm", "pe", "et0", "et0_mm", "eto"];
 const TEMP_NAMES: &[&str] = &["t", "temp", "tmean", "tavg", "tmedia", "temperature"];
 const QOBS_NAMES: &[&str] = &[
     "q",
@@ -118,4 +119,21 @@ pub fn read_csv(path: &Path) -> Result<Forcing> {
         bail!("forcing file {} has no data rows", path.display());
     }
     Ok(forcing)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A CSV whose PET column comes straight from `evapo et0` (`et0_mm`) is accepted.
+    #[test]
+    fn reads_evapo_et0_column() {
+        let path = std::env::temp_dir().join(format!("rainflow-et0-{}.csv", std::process::id()));
+        std::fs::write(&path, "date,p,et0_mm,qobs\n2000-01-01,1.5,4.25,0.3\n2000-01-02,0,4.5,NA\n").unwrap();
+        let f = read_csv(&path).unwrap();
+        std::fs::remove_file(&path).ok();
+        assert_eq!(f.pet, vec![4.25, 4.5]);
+        assert_eq!(f.precip, vec![1.5, 0.0]);
+        assert!(f.qobs.unwrap()[1].is_nan());
+    }
 }

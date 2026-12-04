@@ -25,7 +25,8 @@ pronóstico operacional y corridas masivas. Hoy: airGR/HBV (R), TUWmodel.
       path dep); `calibrate.rs` solo conserva la API y delega los optimizadores.
       API pública intacta, paridad airGR y RNG bit-idénticos.**
 - [x] Métricas: NSE, KGE (+componentes), logNSE, PBIAS.
-- [x] Forzantes: series de precipitación/PET (CSV) vía CLI.
+- [x] Forzantes: series de precipitación/PET (CSV) vía CLI. La columna de PET acepta además
+      `et0`/`et0_mm`/`eto`, que es lo que escribe `evapo et0` (2026-12-04).
 - [x] Validación split-sample (`rainflow split-sample`) sobre 2 cuencas CAMELS-CL
       pluviales casi naturales (8123001 Itata en Cholguán, 7330001 Perquilauquén
       en San Manuel): KGE validación 0.76–0.82. Ver `data/camels-cl/README.md`.
@@ -46,6 +47,11 @@ Cross-check contra **airGR** (GR4J) y casos CAMELS-CL.
 - **Postdoc DICYT**: activo directo para las 15 cuencas BNA.
 - Complementa **Hydroflux** (multi-escala: conceptual ↔ físico).
 - **Smelt**: emulación/ML de parámetros; **snowmelt-rs**: módulo nival.
+- **evapo**: proveedor de PET (ET0 FAO-56). Experimento en las 4 cuencas CAMELS-CL
+  (`evapo/validation/rainflow/`, 2026-12-04): reemplazar la PET Hargreaves de CAMELS-CL por la
+  PM de evapo no cambia la NSE de validación más allá del ruido entre semillas (hasta 0,16 en
+  las nivales con 3000 evaluaciones DDS). Ojo para el paper: una sola semilla por
+  configuración no distingue diferencias < ~0,1 en las cuencas nivales.
 
 ## Refinamiento SOTA (2026-06-10)
 **Differentiable modeling** es *el* paradigma emergente (δHBV, physics-embedded

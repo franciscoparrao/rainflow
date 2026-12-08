@@ -18,7 +18,7 @@
 //! is sound because DDS/SCE-UA are derivative-free (no autodiff needed for the
 //! optimizer itself — only the model evaluation stays generic over `F`).
 
-use forge_core::problem::{func, Maximize};
+use forge_core::problem::{Maximize, func};
 // Imported as `_`: brings the trait's `optimize` method into scope for forge's
 // `Algorithm` without colliding with rainflow's own `Optimizer` enum below.
 use forge_core::Optimizer as _;
